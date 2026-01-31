@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Post a Job</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --primary-dark: #1557b0;
+            --accent: #ea4335;
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-primary: #202124;
+            --text-secondary: #5f6368;
+            --border: #dadce0;
+            --success: #188038;
+            --shadow-sm: 0 1px 2px 0 rgba(60,64,67,.3), 0 1px 3px 1px rgba(60,64,67,.15);
+            --shadow-md: 0 1px 3px 0 rgba(60,64,67,.3), 0 4px 8px 3px rgba(60,64,67,.15);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-primary);
+        }
+        
+        header {
+            background: white;
+            padding: 14px 0;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
+        
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .nav-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color .2s;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary);
+                
+        .notification-badge {
+            position: absolute;
+            top: -6px;
+            right: -10px;
+            background-color: #d32f2f;
+            color: white;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all .2s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 9px 23px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all .2s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .btn-secondary:hover {
+            background-color: rgba(26,115,232,.08);
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 40px;
+        }
+        
+        .page-header {
+            margin-bottom: 32px;
+        }
+        
+        .page-header h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .page-header p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        
+        .card {
+            background: white;
+            padding: 32px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+        }
+        
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        
+        .form-group label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .form-group label .required {
+            color: var(--accent);
+        }
+        
+        input[type=text],
+        input[type=number],
+        input[type=file],
+        select,
+        textarea {
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            transition: all .2s;
+            background-color: white;
+        }
+        
+        input[type=text]:focus,
+        input[type=number]:focus,
+        input[type=file]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26,115,232,.1);
+            background-color: white;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 140px;
+            line-height: 1.5;
+        }
+        
+        .form-hint {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        
+        .form-actions .btn-primary {
+            width: 100%;
+            padding: 12px 24px;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 24px;
+            transition: color .2s;
+        }
+        
+        .back-link:hover {
+            color: var(--text-primary);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 20px;
+                padding: 20px;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .page-header h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-wrapper">
+            <a href="{% url 'job_list' %}" class="logo">💼 JobHub</a>
+            <nav class="nav-links">
+                <a href="{% url 'job_list' %}" class="nav-link">Jobs</a>
+                <a href="{% url 'my_conversations' %}" class="nav-link" id="messages-link" style="position: relative;">
+                    Messages
+                    {% if unseen_count > 0 %}
+                        <span class="notification-badge" id="unseen-badge">{{ unseen_count }}</span>
+                    {% endif %}
+                </a>
+                <a href="{% url 'settings' %}" class="nav-link">Account</a>
+                <a href="{% url 'logout' %}" class="btn-secondary">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <a href="{% url 'job_list' %}" class="back-link">← Back to Jobs</a>
+        
+        <div class="page-header">
+            <h2>Post a New Job</h2>
+            <p>Describe the job and set your expectations</p>
+        </div>
+        
+        <div class="card">
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <label for="title">Job Title <span class="required">*</span></label>
+                    <input type="text" id="title" name="title" placeholder="e.g., Python Developer, Delivery Driver" required>
+                    <div class="form-hint">A clear, descriptive job title helps workers find your job</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Job Description <span class="required">*</span></label>
+                    <textarea id="description" name="description" placeholder="Describe the job, responsibilities, and requirements..." required></textarea>
+                    <div class="form-hint">Be specific about what workers need to do and what you expect</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="location">Location <span class="required">*</span></label>
+                    <input type="text" id="location" name="location" placeholder="e.g., New York, Remote, Downtown Seattle" required>
+                    <div class="form-hint">Where will the work take place?</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="wage">Wage (per hour) <span class="required">*</span></label>
+                    <input type="number" id="wage" name="wage" placeholder="e.g., 25" min="0" step="0.01" required>
+                    <div class="form-hint">Enter the hourly rate in USD</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="category">Job Category <span class="required">*</span></label>
+                    <select id="category" name="category" required>
+                    <div class="form-hint">Choose the category that best matches your job</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="image">Job Image (Optional)</label>
+                    <input type="file" id="image" name="image" accept="image/*">
+                    <div class="form-hint">Upload a professional image (PNG, JPG, GIF) to make your job stand out</div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Post Job</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // Subtle entrance animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const card = document.querySelector('.card');
+            card.style.opacity = 0;
+            card.style.transform = 'translateY(8px)';
+            setTimeout(() => {
+                card.style.transition = 'all 360ms cubic-bezier(.2,.8,.2,1)';
+                card.style.opacity = 1;
+                card.style.transform = 'none';
+            }, 40);
+        });
+    </script>
+</body>
+</html>

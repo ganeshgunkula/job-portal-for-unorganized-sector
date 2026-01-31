@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Messages - JobHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --primary-dark: #1557b0;
+            --accent: #ea4335;
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-primary: #202124;
+            --text-secondary: #5f6368;
+            --border: #dadce0;
+            --success: #188038;
+            --shadow-sm: 0 1px 2px 0 rgba(60,64,67,.3), 0 1px 3px 1px rgba(60,64,67,.15);
+            --shadow-md: 0 1px 3px 0 rgba(60,64,67,.3), 0 4px 8px 3px rgba(60,64,67,.15);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-primary);
+        }
+        
+        header {
+            background: white;
+            padding: 14px 0;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
+        
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .nav-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color .2s;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all .2s ease;
+        }
+        
+        .btn-secondary:hover {
+            background-color: rgba(26,115,232,.08);
+        }
+
+        .notification-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #d32f2f;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 11px;
+            font-weight: 700;
+            position: absolute;
+            top: -8px;
+            right: -8px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 24px;
+            transition: color .2s;
+        }
+        
+        .back-link:hover {
+            color: var(--text-primary);
+        }
+        
+        .page-header {
+            margin-bottom: 32px;
+        }
+        
+        .page-header h2 {
+            font-size: 32px;
+            font-weight: 700;
+        }
+        
+        .conversations-grid {
+            display: grid;
+            gap: 16px;
+        }
+        
+        .conversation-item {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: inherit;
+            transition: all .2s ease;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(8px);
+            animation: slideUp .4s cubic-bezier(.2,.8,.2,1) forwards;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(8px) }
+            to { opacity: 1; transform: translateY(0) }
+        }
+        
+        .conversation-item:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+        
+        .conversation-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            gap: 16px;
+        }
+        
+        .conversation-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .conversation-with {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+        
+        .conversation-status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        
+        .status-applied {
+            background-color: #fef7e0;
+            color: #9a6d00;
+        }
+        
+        .status-accepted {
+            background-color: #e6f4ea;
+            color: #137333;
+        }
+        
+        .status-rejected {
+            background-color: #fce8e6;
+            color: #740001;
+        }
+        
+        .conversation-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin: 12px 0;
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .detail-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .detail-value {
+            font-size: 13px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+        
+        .no-conversations {
+            background: white;
+            padding: 60px 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .no-conversations h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .no-conversations p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        
+        .no-conversations a {
+            display: inline-block;
+            padding: 10px 24px;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all .2s;
+        }
+        
+        .no-conversations a:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        @media (max-width: 768px) {
+            .page-header h2 {
+                font-size: 24px;
+            }
+            
+            .conversation-header {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-wrapper">
+            <a href="{% url 'job_list' %}" class="logo">💼 JobHub</a>
+            <nav class="nav-links">
+                <a href="{% url 'job_list' %}" class="nav-link">Jobs</a>
+                <a href="{% url 'my_conversations' %}" class="nav-link" id="messages-link" style="position: relative;">
+                    Messages
+                    {% if unseen_count > 0 %}
+                        <span class="notification-badge" id="unseen-badge">{{ unseen_count }}</span>
+                    {% endif %}
+                </a>
+                <a href="{% url 'settings' %}" class="nav-link">Account</a>
+                <a href="{% url 'logout' %}" class="btn-secondary">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <a href="{% url 'job_list' %}" class="back-link">← Back to Jobs</a>
+        
+        <div class="page-header">
+            <h2>💬 Messages</h2>
+        </div>
+
+        {% if applications %}
+            <div class="conversations-grid">
+                {% for app in applications %}
+                    <a href="{% url 'conversation' application_id=app.id %}" class="conversation-item">
+                        <div class="conversation-header">
+                            <div>
+                                <div class="conversation-title">{{ app.job.title }}</div>
+                                <div class="conversation-with">
+                                    {% if user_profile.role == 'worker' %}
+                                        with {{ app.job.employer.username }}
+                                    {% else %}
+                                        with {{ app.worker.username }}
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="conversation-status status-{{ app.status }}">
+                                {{ app.get_status_display }}
+                            </div>
+                        </div>
+
+                        <div class="conversation-details">
+                            <div class="detail-item">
+                                <span class="detail-label">📍 Location</span>
+                                <span class="detail-value">{{ app.job.location }}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">💰 Wage</span>
+                                <span class="detail-value">${{ app.job.wage }}/hr</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">📅 Applied</span>
+                                <span class="detail-value">{{ app.applied_at|date:"M d, Y" }}</span>
+                            </div>
+                        </div>
+                    </a>
+                {% endfor %}
+            </div>
+            <script>
+                // Animate conversation items in list
+                document.addEventListener('DOMContentLoaded', () => {
+                    document.querySelectorAll('.conversation-item').forEach((el, i) => {
+                        setTimeout(() => {
+                            el.style.transition = 'all 360ms cubic-bezier(.2,.8,.2,1)';
+                            el.style.opacity = 1;
+                            el.style.transform = 'none';
+                        }, i * 80);
+                    });
+                });
+            </script>
+        {% else %}
+            <div class="no-conversations">
+                <h3>No Conversations Yet</h3>
+                <p>You haven't applied for any jobs yet or received any applications.</p>
+                {% if user_profile.role == 'worker' %}
+                    <p>Start by finding and applying for jobs you're interested in!</p>
+                    <a href="{% url 'job_list' %}">Browse Jobs</a>
+                {% else %}
+                    <p>Workers will appear here once they apply for your jobs.</p>
+                    <a href="{% url 'post_job' %}">Post a Job</a>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JobHub - Find Your Perfect Job</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --primary-dark: #1557b0;
+            --accent: #ea4335;
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-primary: #202124;
+            --text-secondary: #5f6368;
+            --border: #dadce0;
+            --success: #188038;
+            --shadow-sm: 0 1px 2px 0 rgba(60,64,67,.3), 0 1px 3px 1px rgba(60,64,67,.15);
+            --shadow-md: 0 1px 3px 0 rgba(60,64,67,.3), 0 4px 8px 3px rgba(60,64,67,.15);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+        
+        /* HEADER */
+        header {
+            background: white;
+            padding: 14px 0;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
+        
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+        
+        .logo:hover { color: var(--primary-dark) }
+        
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 10px 16px;
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            transition: all .2s ease;
+            background-color: var(--bg);
+        }
+        
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 1px 6px rgba(26,115,232,.3);
+            background-color: white;
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+        
+        .nav-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 0;
+            transition: color .2s;
+            border-bottom: 2px solid transparent;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -6px;
+            right: -10px;
+            background-color: #d32f2f;
+            color: white;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        /* BUTTONS */
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all .2s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 9px 23px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all .2s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .btn-secondary:hover {
+            background-color: rgba(26,115,232,.08);
+        }
+        
+        .btn-danger {
+            background-color: #d33426;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all .2s ease;
+        }
+        
+        .btn-danger:hover { background-color: #b3261e }
+        
+        .btn-primary.applied {
+            background-color: #dadce0;
+            color: var(--text-secondary);
+            cursor: not-allowed;
+        }
+        
+        /* CONTAINER & LAYOUT */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px 20px;
+        }
+        
+        .filter-section {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .filter-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+        
+        .filter-form {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+        }
+        
+        .form-group {
+            flex: 1;
+            min-width: 160px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        
+        .form-group label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        
+        .form-group input,
+        .form-group select {
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            transition: border-color .2s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26,115,232,.1);
+        }
+        
+        /* JOB CARDS */
+        .jobs-grid {
+            display: grid;
+            gap: 16px;
+        }
+        
+        .job-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            transition: all .2s ease;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(12px);
+        }
+        
+        .job-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+            animation: slideUp .4s cubic-bezier(.2,.8,.2,1) forwards;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(12px) }
+            to { opacity: 1; transform: translateY(0) }
+        }
+        
+        .job-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-4px);
+        }
+        
+        .job-header {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 16px;
+            margin-bottom: 12px;
+            align-items: start;
+        }
+        
+        .job-image {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #f3f3f3, #e8e8e8);
+            border-radius: 6px;
+            overflow: hidden;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+        }
+        
+        .job-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .job-info {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .job-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+            margin: 0;
+            line-height: 1.4;
+        }
+        
+        .job-title:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+        
+        .job-company {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        
+        .job-badges {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .badge-applied {
+            background-color: #fef7e0;
+            color: #9a6d00;
+        }
+        
+        .badge-accepted {
+            background-color: #e6f4ea;
+            color: #137333;
+        }
+        
+        .badge-category {
+            background-color: #e8f0fe;
+            color: #1557b0;
+        }
+        
+        .job-like {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+        }
+        
+        .like-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            transition: transform .2s;
+            padding: 0;
+        }
+        
+        .like-btn:hover { transform: scale(1.15) }
+        
+        .like-count {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        
+        .job-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin: 16px 0;
+            padding: 16px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .detail-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .detail-value {
+            font-size: 14px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+        
+        .job-description {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin: 16px 0;
+        }
+        
+        .job-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .job-actions .btn-primary,
+        .job-actions .btn-secondary,
+        .job-actions .btn-danger {
+            padding: 10px 20px;
+            font-size: 14px;
+        }
+        
+        .no-jobs {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 60px 20px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .no-jobs h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .no-jobs p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .header-wrapper {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .search-bar {
+                max-width: 100%;
+            }
+            
+            .nav-menu {
+                width: 100%;
+                gap: 12px;
+            }
+            
+            .job-header {
+                grid-template-columns: 1fr;
+            }
+            
+            .job-image {
+                width: 100%;
+            }
+            
+            .filter-form {
+                flex-direction: column;
+            }
+            
+            .form-group {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-wrapper">
+            <a href="{% url 'job_list' %}" class="logo">💼 JobHub</a>
+            
+            <div class="search-bar">
+                <input type="text" id="quick-search" placeholder="Search jobs, companies, skills...">
+            </div>
+            
+            <nav class="nav-menu">
+                {% if user_profile.role == 'employer' %}
+                    <a href="{% url 'post_job' %}" class="btn-primary">+ Post Job</a>
+                {% endif %}
+                <a href="{% url 'my_conversations' %}" class="nav-link" id="messages-link">
+                    Messages
+                    {% if unseen_count > 0 %}
+                        <span class="notification-badge" id="unseen-badge">{{ unseen_count }}</span>
+                    {% endif %}
+                </a>
+                <a href="{% url 'settings' %}" class="nav-link">Account</a>
+                <a href="{% url 'logout' %}" class="btn-secondary">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <!-- FILTER SECTION -->
+        <div class="filter-section">
+            <div class="filter-title">Search & Filter</div>
+            <form id="filter-form" class="filter-form" method="GET">
+                <div class="form-group" style="flex: 2">
+                    <label>Location</label>
+                    <input type="text" name="location" placeholder="e.g., New York, Remote" value="{{ request.GET.location }}">
+                </div>
+                
+                <div class="form-group">
+                    <label>Category</label>
+                    <select name="category">
+                        <option value="">All Categories</option>
+                        {% for code, label in categories %}
+                            <option value="{{ code }}" {% if request.GET.category == code %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn-primary">Search</button>
+            </form>
+        </div>
+
+        
+        <!-- JOBS LIST -->
+        {% if jobs %}
+            <div class="jobs-grid">
+                {% for job in jobs %}
+                    <div class="job-card" data-job-id="{{ job.id }}">
+                        <div class="job-header">
+                            <div class="job-image">
+                                {% if job.image %}
+                                    <img src="{{ job.image.url }}" alt="{{ job.title }}">
+                                {% else %}
+                                    <div style="color: #999; text-align: center;">No Image</div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="job-info">
+                                <h3 class="job-title">{{ job.title }}</h3>
+                                <div class="job-company">{{ job.employer.username }} • Posted {{ job.created_at|date:"M d, Y" }}</div>
+                                
+                                <div class="job-badges">
+                                    <span class="badge badge-category">{{ job.get_category_display }}</span>
+                                    {% if job.id in user_applications %}
+                                        {% with app=job.applications.get %}
+                                            <span class="badge badge-applied">Applied</span>
+                                            {% if app.status == 'accepted' %}
+                                                <span class="badge badge-accepted">✓ Accepted</span>
+                                            {% endif %}
+                                        {% endwith %}
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="job-like">
+                                <button class="like-btn {% if job.id in user_likes %}liked{% endif %}" data-job-id="{{ job.id }}">
+                                    {% if job.id in user_likes %}❤️{% else %}🤍{% endif %}
+                                </button>
+                                <div class="like-count" data-job-id="{{ job.id }}">{{ job.likes.count }}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="job-details">
+                            <div class="detail-item">
+                                <span class="detail-label">💰 Wage</span>
+                                <span class="detail-value">${{ job.wage }}/hour</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">📍 Location</span>
+                                <span class="detail-value">{{ job.location }}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">📞 Contact</span>
+                                <span class="detail-value">{{ job.employer.profile.phone }}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="job-description">
+                            {{ job.description|truncatewords:40 }}
+                        </div>
+                        
+                        <div class="job-actions">
+                            {% if user_profile.role == 'worker' %}
+                                {% if job.id in user_applications %}
+                                    <button class="btn-primary applied" disabled>✓ Already Applied</button>
+                                    <a href="{% url 'conversation' application_id=job.applications.get.id %}" class="btn-secondary">Chat</a>
+                                {% else %}
+                                    <button class="btn-primary ajax-apply" data-job-id="{{ job.id }}">Apply Now</button>
+                                {% endif %}
+                            {% endif %}
+                            
+                            {% if user_profile.role == 'employer' and job.employer == user %}
+                                <form method="POST" action="{% url 'delete_job' job_id=job.id %}" onsubmit="return confirm('Delete this job?');" style="display: inline">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn-danger">Delete</button>
+                                </form>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="no-jobs">
+                <h3>No Jobs Found</h3>
+                <p>Try adjusting your search filters or check back later for new opportunities.</p>
+            </div>
+        {% endif %}
+    </div>
+    <script>
+        // Client-side category filtering
+        const filterForm = document.getElementById('filter-form');
+        const categoryFilter = document.getElementById('category-filter');
+
+        categoryFilter && categoryFilter.addEventListener('change', () => {
+            filterForm.submit();
+        });
+
+        // helper to read csrf cookie
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all job cards for scroll animation
+        document.querySelectorAll('.job-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Like functionality
+        document.querySelectorAll('.like-btn').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+                e.preventDefault();
+                const jobId = btn.dataset.jobId;
+                
+                try {
+                    const resp = await fetch(`/like/${jobId}/`, {
+                        method: 'POST',
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest',
+                            'X-CSRFToken': getCookie('csrftoken'),
+                        }
+                    });
+                    if (!resp.ok) throw new Error('Network error');
+                    const data = await resp.json();
+                    
+                    // Toggle like button UI
+                    if (data.liked) {
+                        btn.classList.add('liked');
+                        btn.textContent = '❤️';
+                    } else {
+                        btn.classList.remove('liked');
+                        btn.textContent = '🤍';
+                    }
+                    
+                    // Update like count
+                    const countEl = document.querySelector(`.like-count[data-job-id="${jobId}"]`);
+                    if (countEl) countEl.textContent = data.like_count;
+                } catch (err) {
+                    console.error('Like error:', err);
+                }
+            });
+        });
+
+        // Apply button AJAX handler
+        document.querySelectorAll('.ajax-apply').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+                const jobId = btn.dataset.jobId;
+                btn.disabled = true;
+                btn.classList.add('btn-pulse');
+                btn.textContent = 'Applying...';
+
+                try {
+                    const resp = await fetch(`/apply/${jobId}/`, {
+                        method: 'POST',
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest',
+                            'X-CSRFToken': getCookie('csrftoken'),
+                        }
+                    });
+                    if (!resp.ok) throw new Error('Network error');
+                    const data = await resp.json();
+                    // navigate to conversation
+                    if (data.conversation_url) {
+                        window.location.href = data.conversation_url;
+                    } else {
+                        btn.textContent = 'Applied';
+                    }
+                } catch (err) {
+                    console.error(err);
+                    btn.disabled = false;
+                    btn.textContent = 'Apply for Job';
+                    alert('Could not apply. Please try again.');
+                } finally {
+                    setTimeout(() => btn.classList.remove('btn-pulse'), 700);
+                }
+            });
+        });
+
+        // Message notification system (deduped)
+        (function() {
+            const POLL_INTERVAL = 5000; // Check every 5 seconds
+
+            // Keep track of shown message IDs in sessionStorage to avoid duplicates
+            const STORAGE_KEY = 'shownMessageIds';
+            let shownMessageIds = new Set(JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '[]'));
+
+            function persistShownIds() {
+                try {
+                    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(shownMessageIds)));
+                } catch (e) {
+                    // storage not available
+                }
+            }
+
+            async function checkNewMessages() {
+                try {
+                    const resp = await fetch('/check-messages/', {
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest',
+                        }
+                    });
+                    if (resp.ok) {
+                        const data = await resp.json();
+                        updateMessageBadge(data.unseen_count);
+
+                        // Show pop-up for new messages (only once per message id)
+                        if (data.new_message && data.new_message.id) {
+                            const msgId = String(data.new_message.id);
+                            if (!shownMessageIds.has(msgId)) {
+                                showMessageNotification(data.new_message);
+                                shownMessageIds.add(msgId);
+                                persistShownIds();
+                            }
+                        }
+                    }
+                } catch (err) {
+                    console.error('Error checking messages:', err);
+                }
+            }
+
+            function updateMessageBadge(count) {
+                const badge = document.getElementById('unseen-badge');
+                if (count > 0) {
+                    if (!badge) {
+                        const link = document.getElementById('messages-link');
+                        const newBadge = document.createElement('span');
+                        newBadge.id = 'unseen-badge';
+                        newBadge.className = 'notification-badge';
+                        newBadge.textContent = count;
+                        link.appendChild(newBadge);
+                    } else {
+                        badge.textContent = count;
+                    }
+                } else if (badge) {
+                    badge.remove();
+                }
+            }
+
+            function showMessageNotification(message) {
+                const notification = document.createElement('div');
+                notification.className = 'message-notification';
+                notification.setAttribute('data-msg-id', message.id || '');
+                notification.innerHTML = `
+                    <div class="notification-header">
+                        <strong>New Message</strong>
+                        <span class="notification-close">&times;</span>
+                    </div>
+                    <div class="notification-body">
+                        <p><strong>${message.sender}</strong></p>
+                        <p>${message.preview}</p>
+                    </div>
+                `;
+
+                // Styles for notification (attach once)
+                if (!document.querySelector('style[data-message-styles]')) {
+                    const styles = document.createElement('style');
+                    styles.setAttribute('data-message-styles', 'true');
+                    styles.textContent = `
+                    .message-notification {
+                        position: fixed;
+                        bottom: 20px;
+                        right: 20px;
+                        background: white;
+                        border-radius: 8px;
+                        box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+                        border-left: 4px solid #1a73e8;
+                        max-width: 350px;
+                        z-index: 10000;
+                        animation: slideInRight 0.3s ease-out;
+                    }
+                    
+                    @keyframes slideInRight {
+                        from { transform: translateX(400px); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                    
+                    @keyframes slideOutRight {
+                        from { transform: translateX(0); opacity: 1; }
+                        to { transform: translateX(400px); opacity: 0; }
+                    }
+                    
+                    .notification-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid #dadce0; font-size: 14px; }
+                    .notification-close { cursor: pointer; font-size: 20px; color: #5f6368; transition: color 0.2s; }
+                    .notification-close:hover { color: #202124; }
+                    .notification-body { padding: 12px 16px; font-size: 13px; }
+                    .notification-body p { margin: 4px 0; }
+                    .notification-body strong { color: #1a73e8; }
+                `;
+                    document.head.appendChild(styles);
+                }
+
+                document.body.appendChild(notification);
+
+                // Close button handler
+                notification.querySelector('.notification-close').addEventListener('click', () => {
+                    notification.style.animation = 'slideOutRight 0.3s ease-out forwards';
+                    setTimeout(() => notification.remove(), 300);
+                });
+
+                // Auto dismiss after 5 seconds
+                setTimeout(() => {
+                    if (notification.parentElement) {
+                        notification.style.animation = 'slideOutRight 0.3s ease-out forwards';
+                        setTimeout(() => notification.remove(), 300);
+                    }
+                }, 5000);
+            }
+
+            // Start polling for new messages
+            setInterval(checkNewMessages, POLL_INTERVAL);
+            checkNewMessages(); // Check immediately on page load
+        })();
+    </script>
+</body>
+</html>
